@@ -1,0 +1,60 @@
+{
+  "pages": {
+    "notice": {
+      "noticeTitle": "Notices",
+      "notificationCenter": "Announcements",
+      "notificationEmpty": "No messages yet",
+      "publish": "Publish",
+      "published": "Notice published",
+      "revoke": "Revoke",
+      "revoked": "Notice revoked",
+      "title": "Title",
+      "publishedAt": "Published at",
+      "publishedBy": "Publisher",
+      "searchPlaceholder": "Title or content",
+      "readCount": "Read count",
+      "publishAt": "Publish time",
+      "notification": "Notification",
+      "announcement": "Announcement",
+      "content": "Content",
+      "priority": "Priority",
+      "priorityNormal": "Normal",
+      "priorityImportant": "Important",
+      "priorityUrgent": "Urgent",
+      "priorityPresentNormal": "Inbox list only",
+      "priorityPresentImportant": "System notification",
+      "priorityPresentUrgent": "System notification + marquee",
+      "noticeType": {
+        "system": "System"
+      },
+      "targetType": "Audience",
+      "targetAll": "All users",
+      "targetUser": "Users",
+      "targetDepartment": "Departments",
+      "targetRole": "Roles",
+      "targetIds": "Targets",
+      "isPinned": "Pin",
+      "isPinnedOn": "Shown first in the user's message list",
+      "isPinnedOff": "Sorted with other messages by publish time",
+      "draft": "Draft",
+      "publishedStatus": "Published",
+      "scheduledStatus": "Scheduled",
+      "revokedStatus": "Revoked",
+      "myMessages": "My messages",
+      "inboxAll": "All",
+      "inboxNotices": "Notices",
+      "inboxNotifications": "Notifications",
+      "channel": {
+        "system": "System"
+      },
+      "read": "Read",
+      "unread": "Unread",
+      "readTime": "Read time",
+      "view": "View",
+      "detailSuffix": " Details",
+      "revokedAt": "Revoked at",
+      "revokedBy": "Revoked by",
+      "updater": "Updater"
+    }
+  }
+}

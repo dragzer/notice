@@ -1,0 +1,60 @@
+{
+  "pages": {
+    "notice": {
+      "noticeTitle": "通知公告",
+      "notificationCenter": "通知公告",
+      "notificationEmpty": "暂无消息",
+      "publish": "发布",
+      "published": "公告已发布",
+      "revoke": "撤回",
+      "revoked": "公告已撤回",
+      "title": "标题",
+      "publishedAt": "发布时间",
+      "publishedBy": "发布人",
+      "searchPlaceholder": "标题或内容",
+      "readCount": "阅读数",
+      "publishAt": "发布时间",
+      "notification": "通知",
+      "announcement": "公告",
+      "content": "内容",
+      "priority": "优先级",
+      "priorityNormal": "普通",
+      "priorityImportant": "重要",
+      "priorityUrgent": "紧急",
+      "priorityPresentNormal": "消息列表提醒",
+      "priorityPresentImportant": "系统弹窗提醒",
+      "priorityPresentUrgent": "系统弹窗提醒 + 跑马灯",
+      "noticeType": {
+        "system": "系统"
+      },
+      "targetType": "投放范围",
+      "targetAll": "全部用户",
+      "targetUser": "指定用户",
+      "targetDepartment": "指定部门",
+      "targetRole": "指定角色",
+      "targetIds": "投放对象",
+      "isPinned": "置顶",
+      "isPinnedOn": "用户端消息列表顶部优先展示",
+      "isPinnedOff": "与其它消息一起按发布时间排序",
+      "draft": "草稿",
+      "publishedStatus": "已发布",
+      "scheduledStatus": "待发布",
+      "revokedStatus": "已撤回",
+      "myMessages": "我的消息",
+      "inboxAll": "全部",
+      "inboxNotices": "公告",
+      "inboxNotifications": "通知",
+      "channel": {
+        "system": "系统消息"
+      },
+      "read": "已读",
+      "unread": "未读",
+      "readTime": "阅读时间",
+      "view": "查看",
+      "detailSuffix": "详情",
+      "revokedAt": "撤回时间",
+      "revokedBy": "撤回人",
+      "updater": "更新人"
+    }
+  }
+}

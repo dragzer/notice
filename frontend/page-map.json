@@ -1,0 +1,12 @@
+[
+  {
+    "component": "/system/message/index",
+    "module": "system/notice/my-messages",
+    "export": "MyMessagesPage"
+  },
+  {
+    "component": "/system/notice/index",
+    "module": "system/notice",
+    "export": "NoticePage"
+  }
+]
