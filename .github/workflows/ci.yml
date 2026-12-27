@@ -16,9 +16,9 @@ concurrency:
 jobs:
   plugin:
     name: Plugin notice (reusable workflow)
-    uses: dragzer/build/.github/workflows/plugin-ci.yml@v0.1.2
+    uses: dragzer/build/.github/workflows/plugin-ci.yml@v0.1.3
     with:
       plugin_id: notice
       plugin_path: plugin
       system_ref: main
-      build_version: v0.1.2
+      build_version: v0.1.3

@@ -14,7 +14,7 @@ bash deploy/run.sh
 执行流程：
 
 1. 克隆（或复用）`https://github.com/dragzer/system.git`（默认 `main`）与
-   `https://github.com/dragzer/build.git`（默认 `v0.1.2`）到 `.dragz-work/`；
+   `https://github.com/dragzer/build.git`（默认 `v0.1.3`）到 `.dragz-work/`；
 2. 用 build 仓源码编译 `dragzer-build` CLI；
 3. `dragzer-build assemble` 生成 staging 工作区（宿主 + 本插件）；
 4. 以该 staging 工作区为 `WORKSPACE_DIR` 调用 build 仓 `deploy/scripts/up.sh`，启动
@@ -28,7 +28,7 @@ bash deploy/run.sh
 | `DRAGZ_SYSTEM_REPO` | `https://github.com/dragzer/system.git` | 宿主仓库地址 |
 | `DRAGZ_SYSTEM_REF` | `main` | 宿主分支/标签 |
 | `DRAGZ_BUILD_REPO` | `https://github.com/dragzer/build.git` | 构建/发布仓地址 |
-| `DRAGZ_BUILD_REF` | `v0.1.2` | 构建/发布仓分支/标签 |
+| `DRAGZ_BUILD_REF` | `v0.1.3` | 构建/发布仓分支/标签 |
 
 `run.sh` 的额外参数会透传给 build 仓 `deploy/scripts/up.sh`，例如只起后端与依赖：
 
