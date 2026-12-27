@@ -14,7 +14,7 @@
 #   DRAGZ_SYSTEM_REPO  host git URL (default: https://github.com/dragzer/system.git)
 #   DRAGZ_SYSTEM_REF   host git ref (default: main)
 #   DRAGZ_BUILD_REPO   build git URL (default: https://github.com/dragzer/build.git)
-#   DRAGZ_BUILD_REF    build git ref (default: v0.1.0)
+#   DRAGZ_BUILD_REF    build git ref (default: v0.1.1)
 set -Eeuo pipefail
 
 PLUGIN_ID="notice"
@@ -27,7 +27,7 @@ BUILD_BIN="$WORK_DIR/dragzer-build"
 SYSTEM_REPO="${DRAGZ_SYSTEM_REPO:-https://github.com/dragzer/system.git}"
 SYSTEM_REF="${DRAGZ_SYSTEM_REF:-main}"
 BUILD_REPO="${DRAGZ_BUILD_REPO:-https://github.com/dragzer/build.git}"
-BUILD_REF="${DRAGZ_BUILD_REF:-v0.1.0}"
+BUILD_REF="${DRAGZ_BUILD_REF:-v0.1.1}"
 
 checkout() {
   local dir="$1" repo="$2" ref="$3"
