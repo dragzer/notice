@@ -1,44 +1,61 @@
 #!/usr/bin/env bash
-# Run the notice plugin inside a complete dragz stack:
-#   1. clone (or reuse) the dragzer/system host repository
-#   2. assemble this plugin repository into the host
-#   3. start the host's local compose stack
+# Assemble the notice plugin with the dragzer/system host and run the local
+# stack from dragzer/build's deploy scripts:
+#   1. clone (or reuse) the dragzer/system and dragzer/build checkouts
+#   2. build the dragzer-build CLI from the build checkout
+#   3. assemble a staging workspace (host + this plugin) with dragzer-build
+#   4. start the stack with dragzer/build deploy/scripts/up.sh
 #
 # Usage:
 #   bash deploy/run.sh [up.sh args...]
 #
 # Environment:
-#   DRAGZ_HOST_DIR     host checkout directory (default: <plugin repo>/.dragz-host)
+#   DRAGZ_WORK_DIR     scratch directory (default: <plugin repo>/.dragz-work)
 #   DRAGZ_SYSTEM_REPO  host git URL (default: https://github.com/dragzer/system.git)
-#   DRAGZ_SYSTEM_REF   host git ref to clone (default: main)
+#   DRAGZ_SYSTEM_REF   host git ref (default: main)
+#   DRAGZ_BUILD_REPO   build git URL (default: https://github.com/dragzer/build.git)
+#   DRAGZ_BUILD_REF    build git ref (default: v0.1.0)
 set -Eeuo pipefail
 
 PLUGIN_ID="notice"
 PLUGIN_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-HOST_DIR="${DRAGZ_HOST_DIR:-$PLUGIN_ROOT/.dragz-host}"
+WORK_DIR="${DRAGZ_WORK_DIR:-$PLUGIN_ROOT/.dragz-work}"
+SYSTEM_DIR="$WORK_DIR/system"
+BUILD_DIR="$WORK_DIR/build"
+STAGING_DIR="$WORK_DIR/staging"
+BUILD_BIN="$WORK_DIR/dragzer-build"
 SYSTEM_REPO="${DRAGZ_SYSTEM_REPO:-https://github.com/dragzer/system.git}"
 SYSTEM_REF="${DRAGZ_SYSTEM_REF:-main}"
+BUILD_REPO="${DRAGZ_BUILD_REPO:-https://github.com/dragzer/build.git}"
+BUILD_REF="${DRAGZ_BUILD_REF:-v0.1.0}"
 
-if [ ! -d "$HOST_DIR/.git" ]; then
-  echo "==> cloning dragzer/system host into $HOST_DIR"
-  mkdir -p "$(dirname "$HOST_DIR")"
-  git clone --depth 1 --branch "$SYSTEM_REF" "$SYSTEM_REPO" "$HOST_DIR"
-else
-  echo "==> reusing host checkout at $HOST_DIR"
-fi
+checkout() {
+  local dir="$1" repo="$2" ref="$3"
+  if [ ! -d "$dir/.git" ]; then
+    echo "==> cloning $repo ($ref) into $dir"
+    mkdir -p "$(dirname "$dir")"
+    git clone --depth 1 --branch "$ref" "$repo" "$dir"
+  else
+    echo "==> reusing checkout at $dir ($ref)"
+    git -C "$dir" fetch --depth 1 origin "$ref"
+    git -C "$dir" checkout --detach FETCH_HEAD
+  fi
+}
 
-echo "==> packing $PLUGIN_ID plugin source"
-archive="$(mktemp)"
-trap 'rm -f "$archive"' EXIT
-git -C "$PLUGIN_ROOT" archive --format=zip --prefix=plugin/ -o "$archive" HEAD
+checkout "$SYSTEM_DIR" "$SYSTEM_REPO" "$SYSTEM_REF"
+checkout "$BUILD_DIR" "$BUILD_REPO" "$BUILD_REF"
 
-echo "==> assembling $PLUGIN_ID into host"
-(
-  cd "$HOST_DIR/backend"
-  go run ./cmd/assemble-plugin -zip "$archive" -force
-  cp "$PLUGIN_ROOT"/backend/*_test.go "plugins/$PLUGIN_ID/" 2>/dev/null || true
-)
+echo "==> building dragzer-build CLI"
+(cd "$BUILD_DIR" && go build -o "$BUILD_BIN" ./cmd/dragzer-build)
 
-echo "==> starting host stack"
-cd "$HOST_DIR"
-exec bash deploy/scripts/up.sh "$@"
+echo "==> assembling $PLUGIN_ID into staging workspace"
+rm -rf "$STAGING_DIR"
+"$BUILD_BIN" assemble \
+  -workspace "$STAGING_DIR" \
+  -system "$SYSTEM_DIR" -system-ref "$SYSTEM_REF" \
+  -dir "$PLUGIN_ROOT" -force
+
+echo "==> starting stack"
+export WORKSPACE_DIR="$STAGING_DIR"
+export DRAGZ_BUNDLE_DIR="$BUILD_DIR"
+exec bash "$BUILD_DIR/deploy/scripts/up.sh" "$@"

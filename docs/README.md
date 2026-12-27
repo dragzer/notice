@@ -11,9 +11,10 @@
 ## 1. 安装
 
 ```bash
-# 在 dragzer/system 的 backend/ 目录
-go run ./cmd/assemble-plugin -repo dragzer/notice
-go build ./...
+# 在插件仓库根目录：校验并装配到宿主 staging 工作区
+dragzer-build validate -dir . -system /path/to/system
+dragzer-build assemble -workspace /tmp/staging -system /path/to/system -dir . -force
+cd /tmp/staging/backend && go build ./...
 ```
 
 重新编译并重启 admin-api / jobs-runner 后，用平台超管登录：
@@ -35,16 +36,18 @@ go build ./...
 bash deploy/run.sh
 ```
 
-脚本会克隆（或复用）`dragzer/system` 到 `.dragz-host/`，把本仓库装配进宿主后调用宿主
-`deploy/scripts/up.sh` 启动 postgres / redis / admin-api / jobs-runner / admin-web。
-更多参数见 [deploy/README.md](../deploy/README.md)。
+脚本会克隆（或复用）`dragzer/system` 与 `dragzer/build` 到 `.dragz-work/`，编译 `dragzer-build`
+并装配 staging 工作区，再调用 build 仓的 `deploy/scripts/up.sh` 启动 postgres / redis /
+admin-api / jobs-runner / admin-web。更多参数见 [deploy/README.md](../deploy/README.md)。
 
 ## 4. 开发与 CI
 
-- 后端测试：装配进宿主后在 `backend/` 执行 `go test ./plugins/notice/...`
-- 前端测试：在宿主 `frontend/admin/` 执行 `pnpm exec vitest run src/pages/system/notice`
-- CI（`.github/workflows/ci.yml`）：检出 `dragzer/system`，把本仓库打成插件包装配进去，
-  运行 gofmt / go build / go vet / go test / 前端 typecheck / 前端插件测试 / 前端构建。
+- 后端测试：装配进 staging 后在其 `backend/` 执行 `go test ./plugins/notice/...`
+- 前端测试：在 staging 的 `frontend/admin/` 执行 `pnpm exec vitest run src/pages/system/notice`
+- CI（`.github/workflows/ci.yml`）：调用 `dragzer/build` 的
+  `.github/workflows/plugin-ci.yml`（固定 tag），完成 `validate`、`sqlc generate` 零 diff、
+  装配、`go build` / `go vet` / `go test -race`、导入边界检查、前端 typecheck 与插件测试、
+  `deploy/run.sh` 语法检查。
 
 ## 5. 功能说明
 

@@ -3,16 +3,18 @@
 // The module used to be compiled into the core HTTP layer. It now owns its
 // routes, permission buttons, sidebar menu, background due-notice dispatcher
 // and admin page, so it can be disabled (routes 404, menu and permission codes
-// disappear) or shipped as an independent package (pack-plugin / assemble-plugin).
+// disappear) or shipped as an independent package (dragzer-build assemble).
 //
-// Persistence boundary: the tables (sys_notice, sys_notice_read, sys_notification)
-// and the store methods in internal/store were seeded by the core baseline
-// migration and are consumed by this plugin through app.Context.Auth. Core paths
-// (dashboard, invitation flow, member removal, scheduled publish) now reach
-// them only through dragz_* guards from migrations/011_plugin_table_guards.sql,
-// so they degrade to no-ops if the tables are dropped. Meta.DropTables stays
-// empty deliberately: the plugin migrations do not recreate these tables, so
-// dropping them on uninstall would permanently destroy user inbox history.
+// Persistence boundary: the plugin owns its Repository (repo.go) and the
+// pre-generated sqlc package (sqlc/, from queries/*.sql against its own
+// migrations plus a read-only core-schema snapshot), bound at call time through
+// the host's store.DBTX contract. It no longer reaches the core AuthRepository.
+// The tables (sys_notice, sys_notice_read, sys_notification) were seeded by the
+// core baseline migration and stay there physically; core paths reach them only
+// through dragz_* guards from migrations/011_plugin_table_guards.sql, so they
+// degrade to no-ops if the tables are dropped. Meta.DropTables stays empty
+// deliberately: the plugin migrations do not recreate these tables, so dropping
+// them on uninstall would permanently destroy user inbox history.
 package notice
 
 import (

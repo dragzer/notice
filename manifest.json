@@ -1,4 +1,5 @@
 {
+  "manifestSchemaVersion": 1,
   "id": "notice",
   "name": "通知公告",
   "version": "0.1.0",
@@ -6,8 +7,15 @@
   "dependsOn": [
     "system"
   ],
-  "engineRange": "\u003e=1.0.0 \u003c2.0.0",
+  "engineRange": ">=1.0.0 <2.0.0",
   "components": [
     "/system/notice/index"
-  ]
+  ],
+  "frontends": {
+    "admin": {
+      "components": [
+        "/system/notice/index"
+      ]
+    }
+  }
 }

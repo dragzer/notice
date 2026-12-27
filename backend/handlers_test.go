@@ -73,7 +73,7 @@ func TestValidateNoticeAudienceRejectsStaleTarget(t *testing.T) {
 		WithArgs(sqlmock.AnyArg(), sqlmock.AnyArg()).
 		WillReturnRows(sqlmock.NewRows([]string{"count"}).AddRow(0))
 
-	ctx := &app.Context{Auth: store.NewAuthRepository(&store.DB{DB: db})}
+	ctx := &app.Context{DB: &store.DB{DB: db}}
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest(http.MethodPost, "/api/system/notices/1/publish", nil)
 	ok := validateNoticeAudience(ctx, rec, req, "notification", "user", json.RawMessage(`[42]`))

@@ -18,21 +18,22 @@ frontend/locales/           中英文文案片段
 frontend/page-map.json      管理端路由映射
 docs/                       插件文档（功能说明、安装与配置）
 deploy/                     独立运行/部署脚本
-.github/workflows/ci.yml    插件 CI（装配进 dragzer/system 后构建并跑测试）
+.github/workflows/ci.yml    插件 CI（调用 dragzer/build 的 plugin-ci.yml）
 ```
 
 ## 安装到宿主
 
-在 dragz 宿主（`dragzer/system`）的 `backend/` 目录执行：
+使用 `dragzer/build` 仓的 `dragzer-build` CLI 装配到宿主 staging 工作区：
 
 ```bash
-go run ./cmd/assemble-plugin -repo dragzer/notice
-# 然后重新编译后端、重启服务，并在「平台管理 → 插件管理 → notice → 启用」
+dragzer-build validate -dir . -system /path/to/system
+dragzer-build assemble -workspace /tmp/staging -system /path/to/system -dir . -force
+# 然后编译 /tmp/staging/backend、重启服务，并在「平台管理 → 插件管理 → notice → 启用」
 ```
 
 ## 独立运行
 
-`deploy/run.sh` 会拉取 `dragzer/system` 宿主、把本插件装配进去并启动完整本地栈：
+`deploy/run.sh` 会拉取 `dragzer/system` 与 `dragzer/build`、用 `dragzer-build assemble` 生成 staging 工作区并启动完整本地栈：
 
 ```bash
 bash deploy/run.sh

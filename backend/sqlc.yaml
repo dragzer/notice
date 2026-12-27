@@ -1,0 +1,47 @@
+version: "2"
+# The notice plugin generates its own sqlc package. The schema is the plugin's
+# own migrations plus a read-only snapshot of the core schema (core-schema.sql,
+# exported from dragzer/system's backend/schema/tables.sql; build CI verifies
+# it matches the target system). sys_notice / sys_notice_read / sys_notification
+# are baseline tables owned logically by this plugin, and the announcement
+# audience SQL joins core sys_user / sys_tenant_member / sys_user_role; the
+# snapshot is the transition fallback that lets sqlc resolve those references.
+sql:
+  - engine: postgresql
+    schema:
+      - migrations
+      - core-schema.sql
+    queries: "queries/*.sql"
+    gen:
+      go:
+        package: storesqlc
+        out: sqlc
+        sql_package: "database/sql"
+        emit_json_tags: true
+        emit_empty_slices: true
+        emit_pointers_for_null_types: false
+        overrides:
+          - db_type: "pg_catalog.int8"
+            go_type: "uint64"
+          - db_type: "pg_catalog.int8"
+            nullable: true
+            go_type:
+              import: "database/sql"
+              type: "NullInt64"
+          - db_type: "pg_catalog.int4"
+            go_type: "int32"
+          - db_type: "pg_catalog.int2"
+            go_type: "int16"
+          - db_type: "pg_catalog.bool"
+            go_type: "bool"
+          - db_type: "uuid"
+            go_type: "string"
+          - db_type: "pg_catalog.numeric"
+            go_type: "string"
+          # ListMyNotices projects sys_notice_read.read_at through a scalar
+          # subquery that can be NULL; sqlc infers NOT NULL from the column
+          # definition, so force NullTime for this column.
+          - column: "sys_notice_read.read_at"
+            go_type:
+              import: "database/sql"
+              type: "NullTime"
