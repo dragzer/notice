@@ -10,6 +10,12 @@ dragz notice & announcement plugin (`notice`, version 0.1.0).
 - Depends on: `system` (built into the host engine)
 - Host repository: [dragzer/system](https://github.com/dragzer/system)
 
+## Preview
+
+| Notices | My Messages |
+| --- | --- |
+| ![Notices](../../images/en/01-notice-list.png) | ![My Messages](../../images/en/02-my-messages.png) |
+
 ## Layout
 
 ```

@@ -10,6 +10,12 @@ dragz 通知公告插件（`notice`，版本 0.1.0）。
 - 依赖：`system`（宿主引擎内置）
 - 宿主仓库：[dragzer/system](https://github.com/dragzer/system)
 
+## 界面预览
+
+| 通知公告 | 我的消息 |
+| --- | --- |
+| ![通知公告](images/cn/01-notice-list.png) | ![我的消息](images/cn/02-my-messages.png) |
+
 ## 目录
 
 ```
