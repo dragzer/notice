@@ -1,5 +1,7 @@
 # 部署与独立运行（通知公告）
 
+[English](../../en/deploy/README.md) | **中文**
+
 `notice` 是编译期插件：它没有独立进程，最终会与 `dragzer/system` 宿主一起装配、编译成同一个
 `admin-api` / `jobs-runner` 二进制。因此本目录提供「宿主 + 本插件」的最小独立运行方式。
 
@@ -15,8 +17,8 @@ bash deploy/run.sh
 
 1. 克隆（或复用）`https://github.com/dragzer/system.git`（默认 `main`）与
    `https://github.com/dragzer/build.git`（默认 `v0.1.3`）到 `.dragz-work/`；
-2. 用 build 仓源码编译 `dragzer-build` CLI；
-3. `dragzer-build assemble` 生成 staging 工作区（宿主 + 本插件）；
+2. 用 build 仓源码编译 `dzb` CLI；
+3. `dzb assemble` 生成 staging 工作区（宿主 + 本插件）；
 4. 以该 staging 工作区为 `WORKSPACE_DIR` 调用 build 仓 `deploy/scripts/up.sh`，启动
    postgres / redis / admin-api / jobs-runner / admin-web。
 
@@ -42,10 +44,10 @@ bash deploy/run.sh --api-only
 ## 生产部署
 
 生产构建统一走 `dragzer/build` 仓：先装配 staging 工作区，再以该工作区作为构建上下文构建镜像、
-打包发布 bundle。装配入口是 `dragzer-build assemble`（不再使用宿主旧脚本）：
+打包发布 bundle。装配入口是 `dzb assemble`（不再使用宿主旧脚本）：
 
 ```bash
-dragzer-build assemble -workspace /tmp/staging -system /path/to/system -dir . -force
+dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
 WORKSPACE_DIR=/tmp/staging bash /path/to/build/deploy/k3s/build-and-push.sh --tag vX.Y.Z
 ```
 

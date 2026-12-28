@@ -1,5 +1,7 @@
 # 通知公告插件文档
 
+[English](../../en/docs/README.md) | **中文**
+
 通知公告插件（`notice`）提供面向租户内部的公告发布/定时投放/撤回、站内通知与顶部消息中心（含 WebSocket 实时推送）。
 
 - 插件 ID：`notice`
@@ -12,8 +14,8 @@
 
 ```bash
 # 在插件仓库根目录：校验并装配到宿主 staging 工作区
-dragzer-build validate -dir . -system /path/to/system
-dragzer-build assemble -workspace /tmp/staging -system /path/to/system -dir . -force
+dzb validate -dir . -system /path/to/system
+dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
 cd /tmp/staging/backend && go build ./...
 ```
 
@@ -36,7 +38,7 @@ cd /tmp/staging/backend && go build ./...
 bash deploy/run.sh
 ```
 
-脚本会克隆（或复用）`dragzer/system` 与 `dragzer/build` 到 `.dragz-work/`，编译 `dragzer-build`
+脚本会克隆（或复用）`dragzer/system` 与 `dragzer/build` 到 `.dragz-work/`，编译 `dzb`
 并装配 staging 工作区，再调用 build 仓的 `deploy/scripts/up.sh` 启动 postgres / redis /
 admin-api / jobs-runner / admin-web。更多参数见 [deploy/README.md](../deploy/README.md)。
 

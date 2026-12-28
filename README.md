@@ -1,5 +1,7 @@
 # dragzer/notice
 
+[English](docs/en/README.md) | **中文**
+
 dragz 通知公告插件（`notice`，版本 0.1.0）。
 
 - 插件 ID：`notice`
@@ -23,23 +25,23 @@ deploy/                     独立运行/部署脚本
 
 ## 安装到宿主
 
-使用 `dragzer/build` 仓的 `dragzer-build` CLI 装配到宿主 staging 工作区：
+使用 `dragzer/build` 仓的 `dzb` CLI 装配到宿主 staging 工作区：
 
 ```bash
-dragzer-build validate -dir . -system /path/to/system
-dragzer-build assemble -workspace /tmp/staging -system /path/to/system -dir . -force
+dzb validate -dir . -system /path/to/system
+dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
 # 然后编译 /tmp/staging/backend、重启服务，并在「平台管理 → 插件管理 → notice → 启用」
 ```
 
 ## 独立运行
 
-`deploy/run.sh` 会拉取 `dragzer/system` 与 `dragzer/build`、用 `dragzer-build assemble` 生成 staging 工作区并启动完整本地栈：
+`deploy/run.sh` 会拉取 `dragzer/system` 与 `dragzer/build`、用 `dzb assemble` 生成 staging 工作区并启动完整本地栈：
 
 ```bash
 bash deploy/run.sh
 ```
 
-详见 [docs/README.md](docs/README.md) 与 [deploy/README.md](deploy/README.md)。
+详见 [docs/README.md](docs/zh/docs/README.md) 与 [deploy/README.md](docs/zh/deploy/README.md)。
 
 ## 许可证
 

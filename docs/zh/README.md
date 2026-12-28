@@ -1,0 +1,48 @@
+# dragzer/notice
+
+[English](../en/README.md) | **中文**
+
+dragz 通知公告插件（`notice`，版本 0.1.0）。
+
+- 插件 ID：`notice`
+- 名称：通知公告
+- 说明：站内通知与公告：发布、定时投放、实时推送与消息中心
+- 依赖：`system`（宿主引擎内置）
+- 宿主仓库：[dragzer/system](https://github.com/dragzer/system)
+
+## 目录
+
+```
+manifest.json               插件元数据
+backend/                    后端插件源码与迁移（含 Go 测试）
+frontend/pages/             管理端页面（含前端测试）
+frontend/locales/           中英文文案片段
+frontend/page-map.json      管理端路由映射
+docs/                       插件文档（功能说明、安装与配置）
+deploy/                     独立运行/部署脚本
+.github/workflows/ci.yml    插件 CI（调用 dragzer/build 的 plugin-ci.yml）
+```
+
+## 安装到宿主
+
+使用 `dragzer/build` 仓的 `dzb` CLI 装配到宿主 staging 工作区：
+
+```bash
+dzb validate -dir . -system /path/to/system
+dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
+# 然后编译 /tmp/staging/backend、重启服务，并在「平台管理 → 插件管理 → notice → 启用」
+```
+
+## 独立运行
+
+`deploy/run.sh` 会拉取 `dragzer/system` 与 `dragzer/build`、用 `dzb assemble` 生成 staging 工作区并启动完整本地栈：
+
+```bash
+bash deploy/run.sh
+```
+
+详见 [docs/README.md](docs/README.md) 与 [deploy/README.md](deploy/README.md)。
+
+## 许可证
+
+MIT，见 [LICENSE](../../LICENSE)。
