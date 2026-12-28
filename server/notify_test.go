@@ -8,10 +8,10 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 
-	"dragz-admin/backend/internal/app"
-	"dragz-admin/backend/internal/pkg/ctxkey"
-	"dragz-admin/backend/internal/pluginstate"
-	"dragz-admin/backend/internal/store"
+	"dragz-admin/server/internal/app"
+	"dragz-admin/server/internal/pkg/ctxkey"
+	"dragz-admin/server/internal/pluginstate"
+	"dragz-admin/server/internal/store"
 )
 
 type fakePusher struct {

@@ -100,7 +100,7 @@ Once the plugin is enabled, any authenticated user can access the following endp
 
 - Connection URL: `GET /api/ws?token=<AccessToken>` (route declared `Public: true` because browser WebSocket handshakes cannot set a custom `Authorization` header; `wsHandler` parses and validates the `?token=` parameter itself).
 - The WebSocket Hub belongs to the core shared transport layer (`ctx.WS`) and does not disappear when the `notice` plugin is uninstalled; the plugin's frontend widget `notification` decides whether to mount the bell and open a session based on the enabled list from `GET /api/auth/plugins`.
-- The frontend `PluginUI` `onSessionStart` / `onSessionStop` hooks automatically establish or close sessions when the plugin is enabled/disabled; see [Plugin frontend extension mechanism](/frontend/plugin-ui).
+- The frontend `PluginUI` `onSessionStart` / `onSessionStop` hooks automatically establish or close sessions when the plugin is enabled/disabled; see [Plugin frontend extension mechanism](/admin/plugin-ui).
 
 ## 5. Data tables
 

@@ -20,10 +20,10 @@ dragz notice & announcement plugin (`notice`, version 0.1.0).
 
 ```
 manifest.json               plugin metadata
-backend/                    backend plugin sources and migrations (incl. Go tests)
-frontend/pages/             admin pages (incl. frontend tests)
-frontend/locales/           zh/en locale fragments
-frontend/page-map.json      admin route mapping
+server/                    backend plugin sources and migrations (incl. Go tests)
+admin/pages/             admin pages (incl. frontend tests)
+admin/locales/           zh/en locale fragments
+admin/page-map.json      admin route mapping
 docs/                       bilingual docs under docs/zh/ and docs/en/
 images/en/ images/cn/       zh/en documentation screenshots (admin shots flat, same convention as system)
 deploy/                     standalone run/deploy scripts
@@ -37,7 +37,7 @@ Use the `dzb` CLI from `dragzer/build` to assemble into a host staging workspace
 ```bash
 dzb validate -dir . -system /path/to/system
 dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
-# Then build /tmp/staging/backend, restart the services, and enable
+# Then build /tmp/staging/server, restart the services, and enable
 # "Platform Admin → Plugin Management → notice → Enable"
 ```
 

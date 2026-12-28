@@ -28,9 +28,9 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 
-	"dragz-admin/backend/internal/app"
-	"dragz-admin/backend/internal/pkg/ctxkey"
-	"dragz-admin/backend/internal/plugin"
+	"dragz-admin/server/internal/app"
+	"dragz-admin/server/internal/pkg/ctxkey"
+	"dragz-admin/server/internal/plugin"
 )
 
 //go:embed migrations/*.sql

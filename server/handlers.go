@@ -12,12 +12,12 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 
-	"dragz-admin/backend/internal/app"
-	"dragz-admin/backend/internal/auditlog"
-	"dragz-admin/backend/internal/pkg/ctxkey"
-	apierrors "dragz-admin/backend/internal/pkg/errors"
-	"dragz-admin/backend/internal/store"
-	"dragz-admin/backend/platform/httpx"
+	"dragz-admin/server/internal/app"
+	"dragz-admin/server/internal/auditlog"
+	"dragz-admin/server/internal/pkg/ctxkey"
+	apierrors "dragz-admin/server/internal/pkg/errors"
+	"dragz-admin/server/internal/store"
+	"dragz-admin/server/platform/httpx"
 )
 
 // systemPublicFileURL matches the core public content route

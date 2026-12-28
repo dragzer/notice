@@ -7,8 +7,8 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 
-	"dragz-admin/backend/internal/jobs"
-	"dragz-admin/backend/internal/store"
+	"dragz-admin/server/internal/jobs"
+	"dragz-admin/server/internal/store"
 )
 
 func TestPublishDueNoticesRunsWithBypass(t *testing.T) {

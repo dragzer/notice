@@ -8,8 +8,8 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 
-	"dragz-admin/backend/internal/app"
-	"dragz-admin/backend/internal/pkg/ctxkey"
+	"dragz-admin/server/internal/app"
+	"dragz-admin/server/internal/pkg/ctxkey"
 )
 
 // pusher fans an event out to the given users inside one tenant (local sockets

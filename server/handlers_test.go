@@ -9,9 +9,9 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 
-	"dragz-admin/backend/internal/app"
-	"dragz-admin/backend/internal/store"
-	"dragz-admin/backend/platform/httpx"
+	"dragz-admin/server/internal/app"
+	"dragz-admin/server/internal/store"
+	"dragz-admin/server/platform/httpx"
 )
 
 func TestValidateNoticePublishAt(t *testing.T) {

@@ -16,7 +16,7 @@ The `notice` plugin provides tenant-scoped announcement publishing / scheduled d
 # From the plugin repo root: validate and assemble into a host staging workspace
 dzb validate -dir . -system /path/to/system
 dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
-cd /tmp/staging/backend && go build ./...
+cd /tmp/staging/server && go build ./...
 ```
 
 After rebuilding and restarting `admin-api` / `jobs-runner`, log in as the platform super admin:
@@ -42,8 +42,8 @@ The script clones (or reuses) `dragzer/system` and `dragzer/build` into `.dragz-
 
 ## 4. Development and CI
 
-- Backend tests: after assembling into staging, run `go test ./plugins/notice/...` in its `backend/`;
-- Frontend tests: run `pnpm exec vitest run src/pages/system/notice` in staging's `frontend/admin/`;
+- Backend tests: after assembling into staging, run `go test ./plugins/notice/...` in its `server/`;
+- Frontend tests: run `pnpm exec vitest run src/pages/system/notice` in staging's `admin/`;
 - CI (`.github/workflows/ci.yml`): calls `dragzer/build`'s `.github/workflows/plugin-ci.yml` (pinned tag) to run `validate`, zero-diff `sqlc generate`, assembly, `go build` / `go vet` / `go test -race`, import boundary checks, frontend typecheck and plugin tests, and `deploy/run.sh` syntax checks.
 
 ## 5. Feature reference

@@ -98,7 +98,7 @@
 
 - 连接地址：`GET /api/ws?token=<AccessToken>`（路由声明为 `Public: true`，因为浏览器 WebSocket 握手无法自定义 `Authorization` 头，由 `wsHandler` 自行解析并校验 `?token=` 参数）。
 - WebSocket Hub 属于核心共享传输层（`ctx.WS`），不随 `notice` 插件卸载而消失；插件前端挂件 `notification` 根据 `GET /api/auth/plugins` 的启用列表决定是否挂载铃铛与连接会话。
-- 前端 `PluginUI` 的 `onSessionStart` / `onSessionStop` 在插件启用/停用时自动建立或关闭会话，详见 [插件前端扩展机制](/frontend/plugin-ui)。
+- 前端 `PluginUI` 的 `onSessionStart` / `onSessionStop` 在插件启用/停用时自动建立或关闭会话，详见 [插件前端扩展机制](/admin/plugin-ui)。
 
 ## 5. 数据表
 

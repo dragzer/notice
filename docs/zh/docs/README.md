@@ -16,7 +16,7 @@
 # 在插件仓库根目录：校验并装配到宿主 staging 工作区
 dzb validate -dir . -system /path/to/system
 dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
-cd /tmp/staging/backend && go build ./...
+cd /tmp/staging/server && go build ./...
 ```
 
 重新编译并重启 admin-api / jobs-runner 后，用平台超管登录：
@@ -44,8 +44,8 @@ admin-api / jobs-runner / admin-web。更多参数见 [deploy/README.md](../depl
 
 ## 4. 开发与 CI
 
-- 后端测试：装配进 staging 后在其 `backend/` 执行 `go test ./plugins/notice/...`
-- 前端测试：在 staging 的 `frontend/admin/` 执行 `pnpm exec vitest run src/pages/system/notice`
+- 后端测试：装配进 staging 后在其 `server/` 执行 `go test ./plugins/notice/...`
+- 前端测试：在 staging 的 `admin/` 执行 `pnpm exec vitest run src/pages/system/notice`
 - CI（`.github/workflows/ci.yml`）：调用 `dragzer/build` 的
   `.github/workflows/plugin-ci.yml`（固定 tag），完成 `validate`、`sqlc generate` 零 diff、
   装配、`go build` / `go vet` / `go test -race`、导入边界检查、前端 typecheck 与插件测试、

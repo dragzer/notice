@@ -20,10 +20,10 @@ dragz 通知公告插件（`notice`，版本 0.1.0）。
 
 ```
 manifest.json               插件元数据
-backend/                    后端插件源码与迁移（含 Go 测试）
-frontend/pages/             管理端页面（含前端测试）
-frontend/locales/           中英文文案片段
-frontend/page-map.json      管理端路由映射
+server/                    后端插件源码与迁移（含 Go 测试）
+admin/pages/             管理端页面（含前端测试）
+admin/locales/           中英文文案片段
+admin/page-map.json      管理端路由映射
 docs/                       插件文档（功能说明、安装与配置）
 deploy/                     独立运行/部署脚本
 .github/workflows/ci.yml    插件 CI（调用 dragzer/build 的 plugin-ci.yml）
@@ -36,7 +36,7 @@ deploy/                     独立运行/部署脚本
 ```bash
 dzb validate -dir . -system /path/to/system
 dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
-# 然后编译 /tmp/staging/backend、重启服务，并在「平台管理 → 插件管理 → notice → 启用」
+# 然后编译 /tmp/staging/server、重启服务，并在「平台管理 → 插件管理 → notice → 启用」
 ```
 
 ## 独立运行

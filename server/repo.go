@@ -11,10 +11,10 @@ import (
 	"github.com/lib/pq"
 	"github.com/sqlc-dev/pqtype"
 
-	"dragz-admin/backend/internal/app"
-	"dragz-admin/backend/internal/pkg/ctxkey"
-	"dragz-admin/backend/internal/store"
-	storesqlc "dragz-admin/backend/plugins/notice/sqlc"
+	"dragz-admin/server/internal/app"
+	"dragz-admin/server/internal/pkg/ctxkey"
+	"dragz-admin/server/internal/store"
+	storesqlc "dragz-admin/server/plugins/notice/sqlc"
 )
 
 // Repository is the notice plugin's own persistence layer. Queries are

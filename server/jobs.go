@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"dragz-admin/backend/internal/jobs"
-	"dragz-admin/backend/internal/pkg/ctxkey"
+	"dragz-admin/server/internal/jobs"
+	"dragz-admin/server/internal/pkg/ctxkey"
 )
 
 // noticePublishAllowedSQL is the last line of defence inside the job

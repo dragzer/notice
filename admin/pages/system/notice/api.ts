@@ -4,7 +4,7 @@ import type { ResourceRecord } from "@/api/system";
 
 /**
  * Notice / message-center endpoints. They belong to the notice plugin
- * (backend/plugins/notice); when the plugin is disabled every call answers
+ * (server/plugins/notice); when the plugin is disabled every call answers
  * 404 and the plugin UI hides itself.
  */
 
