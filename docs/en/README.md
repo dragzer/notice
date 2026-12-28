@@ -19,6 +19,7 @@ frontend/pages/             admin pages (incl. frontend tests)
 frontend/locales/           zh/en locale fragments
 frontend/page-map.json      admin route mapping
 docs/                       bilingual docs under docs/zh/ and docs/en/
+images/en/ images/cn/       zh/en documentation screenshots (admin shots flat, same convention as system)
 deploy/                     standalone run/deploy scripts
 .github/workflows/ci.yml    plugin CI (calls dragzer/build's plugin-ci.yml)
 ```

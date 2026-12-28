@@ -19,6 +19,7 @@ frontend/pages/             管理端页面（含前端测试）
 frontend/locales/           中英文文案片段
 frontend/page-map.json      管理端路由映射
 docs/                       插件文档（功能说明、安装与配置）
+images/en/ images/cn/       中英文文档截图（admin 截图平铺，同 system 规范）
 deploy/                     独立运行/部署脚本
 .github/workflows/ci.yml    插件 CI（调用 dragzer/build 的 plugin-ci.yml）
 ```
