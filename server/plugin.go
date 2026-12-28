@@ -11,7 +11,7 @@
 // the host's store.DBTX contract. It no longer reaches the core AuthRepository.
 // The tables (sys_notice, sys_notice_read, sys_notification) were seeded by the
 // core baseline migration and stay there physically; core paths reach them only
-// through dragz_* guards from migrations/011_plugin_table_guards.sql, so they
+// through dragz_* guards from the core baseline (migrations/001_system_init.sql), so they
 // degrade to no-ops if the tables are dropped. Meta.DropTables stays empty
 // deliberately: the plugin migrations do not recreate these tables, so dropping
 // them on uninstall would permanently destroy user inbox history.

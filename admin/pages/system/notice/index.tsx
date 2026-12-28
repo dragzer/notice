@@ -78,8 +78,8 @@ export function NoticePage() {
     revoked: "red",
   };
   const effectiveStatus = (row: ResourceRecord) => String(row.status ?? "");
-  // Stored state stays "published" for a future publish_at (migration 034
-  // merged the old scheduled state into it). Show the operator intent: the
+  // Stored state stays "published" for a future publish_at (the old scheduled
+  // state was merged into it). Show the operator intent: the
   // notice is published but has not reached users yet.
   const displayStatus = (row: ResourceRecord) => {
     const status = effectiveStatus(row);
