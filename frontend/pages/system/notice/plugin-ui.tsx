@@ -6,7 +6,7 @@ import { NoticeRealtimeAlerts } from './notice-realtime-alerts';
 /**
  * The notice plugin's contribution to the admin shell.
  *
- * dragzer-build assemble patches `src/plugins/registry.tsx` with this default export
+ * dzb assemble patches `src/plugins/registry.tsx` with this default export
  * whenever the plugin's page directory is present, so removing the plugin
  * (clean host) removes the bell, the marquee and the realtime session hooks
  * with it. At runtime the registry also filters contributions by the server's

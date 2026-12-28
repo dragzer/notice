@@ -3,7 +3,7 @@
 // The module used to be compiled into the core HTTP layer. It now owns its
 // routes, permission buttons, sidebar menu, background due-notice dispatcher
 // and admin page, so it can be disabled (routes 404, menu and permission codes
-// disappear) or shipped as an independent package (dragzer-build assemble).
+// disappear) or shipped as an independent package (dzb assemble).
 //
 // Persistence boundary: the plugin owns its Repository (repo.go) and the
 // pre-generated sqlc package (sqlc/, from queries/*.sql against its own
