@@ -1,7 +1,7 @@
 -- Notice plugin schema and legacy ownership adoption.
 --
 -- sys_notice / sys_notice_read / sys_notification used to be created by the core
--- baseline (migrations/001_system_init.sql). They are now owned by this plugin:
+-- baseline (migrations/001_init.sql). They are now owned by this plugin:
 -- the baseline keeps only the dragz_* guard functions so core paths degrade to
 -- no-ops when the plugin is not installed, and this migration creates the three
 -- tables, their RLS/triggers/indexes, the plugin's menu and scheduled job, and
