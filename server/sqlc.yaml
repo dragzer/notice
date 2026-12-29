@@ -1,16 +1,18 @@
 version: "2"
-# The notice plugin generates its own sqlc package. The schema is the plugin's
-# own migrations plus a read-only snapshot of the core schema (core-schema.sql,
-# exported from dragzer/system's server/schema/tables.sql; build CI verifies
-# it matches the target system). sys_notice / sys_notice_read / sys_notification
-# are baseline tables owned logically by this plugin, and the announcement
-# audience SQL joins core sys_user / sys_tenant_member / sys_user_role; the
-# snapshot is the transition fallback that lets sqlc resolve those references.
+# The notice plugin generates its own sqlc package. The schema is a read-only
+# snapshot of the core schema (core-schema.sql, exported from dragzer/system's
+# server/schema/tables.sql; build CI verifies it matches the target system)
+# followed by the plugin's own migrations. The snapshot comes first because
+# plugin migrations may ALTER core tables (for example the scheduled-job
+# plugin_id column). sys_notice / sys_notice_read / sys_notification are
+# baseline tables owned logically by this plugin, and the announcement audience
+# SQL joins core sys_user / sys_tenant_member / sys_user_role; the snapshot is
+# the transition fallback that lets sqlc resolve those references.
 sql:
   - engine: postgresql
     schema:
-      - migrations
       - core-schema.sql
+      - migrations
     queries: "queries/*.sql"
     gen:
       go:
