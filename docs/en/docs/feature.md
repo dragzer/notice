@@ -14,15 +14,14 @@ Notices and announcements (the `notice` plugin) together with in-app messages (t
 `notice` is a plugin with `Order = 100` and `DependsOn = ["system"]`, **disabled by default** (off at factory settings).
 
 1. Log in as a platform super-admin and go to "Platform Administration → Plugin Management" (`/platform/plugins`).
-2. Find `notice` and click "Install / Enable". Enabling runs the plugin migrations (`plugins/notice/migrations/001_init.sql`, `002_scheduled_job_plugin_id.sql`), claims `plugin_id` for the legacy menu `system_notice` and the scheduled job `notice.publish_due`, and syncs menus and button permissions.
+2. Find `notice` and click "Install / Enable". Enabling runs the plugin's single migration `plugins/notice/migrations/001_init.sql`, creating the three notice/inbox tables and their menu, job and config seeds, claims `plugin_id` for the legacy menu `system_notice` and the scheduled job `notice.publish_due`, and syncs menus and button permissions.
 3. Once enabled, "Notices" (`/settings/notices`, component `/system/notice/index`) appears under "Tenant Center" in the sidebar.
 4. **Effect of disabling the plugin**: all `notice` plugin routes such as `/api/system/notices` and `/api/system/my-notifications` return **404** (byte-for-byte identical to non-existent routes), and the menu is removed from the sidebar; the background due-announcement publish loop stops delivering (it ticks every 30 seconds and checks the plugin-enabled snapshot), while **all published table data is retained**.
 
-:::note Why aren't notice's three tables created in the plugin migration or dropped on uninstall?
-`sys_notice`, `sys_notice_read` and `sys_notification` are **core baseline tables** (created in `001_system_init.sql` and also used by core infrastructure such as WebSocket), therefore:
-- `plugins/notice/migrations/001_init.sql` does exactly one thing: `UPDATE`s the `system_notice` menu row whose `plugin_id = ''` in the baseline seed to `plugin_id = 'notice'`, preserving the original menu ID and all role/plan grants.
-- `plugins/notice/migrations/002_scheduled_job_plugin_id.sql` ensures the `sys_scheduled_job.plugin_id` column and index exist, and `UPDATE`s the `notice.publish_due` job row whose `plugin_id = ''` in the baseline seed to `plugin_id = 'notice'` (idempotent, compatible with databases already upgraded by the former core migration).
-- `notice`'s `Meta.DropTables` is **intentionally empty**; uninstalling the plugin never drops these three core tables (this differs from the legacy old README — the source code is authoritative).
+:::note Why aren't notice's three tables dropped on uninstall?
+`sys_notice`, `sys_notice_read` and `sys_notification` are now created by `plugins/notice/migrations/001_init.sql` and owned by the `notice` plugin. The core baseline `001_system_init.sql` keeps only the `dragz_*` guard functions so core paths degrade to no-ops when the plugin is absent; core infrastructure such as WebSocket reaches these tables only through those guards. Therefore:
+- `plugins/notice/migrations/001_init.sql` idempotently creates the three tables with their indexes, constraints, RLS policies and triggers, seeds `notice.revokeWindowMinutes`, the `system_notice` menu and its role grant, and the `notice.publish_due` job, and ensures the `sys_scheduled_job.plugin_id` column and index exist; legacy rows with `plugin_id = ''` are adopted with `UPDATE`.
+- `notice`'s `Meta.DropTables` is **intentionally empty**; uninstalling the plugin never drops these tables or destroys published notices and inbox history (this differs from the legacy old README — the source code is authoritative).
 :::
 
 ## 2. Announcement types, audiences and field rules
