@@ -9,12 +9,12 @@
 // pre-generated sqlc package (sqlc/, from queries/*.sql against its own
 // migrations plus a read-only core-schema snapshot), bound at call time through
 // the host's store.DBTX contract. It no longer reaches the core AuthRepository.
-// The tables (sys_notice, sys_notice_read, sys_notification) were seeded by the
-// core baseline migration and stay there physically; core paths reach them only
-// through dragz_* guards from the core baseline (migrations/001_system_init.sql), so they
-// degrade to no-ops if the tables are dropped. Meta.DropTables stays empty
-// deliberately: the plugin migrations do not recreate these tables, so dropping
-// them on uninstall would permanently destroy user inbox history.
+// The tables (sys_notice, sys_notice_read, sys_notification) are created by
+// migrations/001_init.sql; core paths reach them only through the dragz_* guard
+// functions in the core baseline (migrations/001_system_init.sql), so they
+// degrade to no-ops when the plugin is not installed. Meta.DropTables stays
+// empty deliberately: dropping these tables on uninstall would permanently
+// destroy published notices and user inbox history.
 package notice
 
 import (
