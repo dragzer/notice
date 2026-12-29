@@ -2,8 +2,10 @@
   "manifestSchemaVersion": 1,
   "id": "notice",
   "name": "通知公告",
+  "nameEn": "Notices",
   "version": "0.1.0",
   "description": "站内通知与公告：发布、定时投放、实时推送与消息中心",
+  "descriptionEn": "In-app notices and announcements: publishing, scheduled delivery, real-time push and the message center",
   "dependsOn": [
     "system"
   ],
