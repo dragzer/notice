@@ -35,11 +35,11 @@ cd /tmp/staging/server && go build ./...
 插件编译进宿主二进制，因此「单独运行插件」= 宿主 + 本插件的最小栈：
 
 ```bash
-bash deploy/run.sh
+bash ../build/deploy/dev-cli/plugin-run.sh notice
 ```
 
-脚本会克隆（或复用）`dragzer/system` 与 `dragzer/build` 到 `.dragz-work/`，编译 `dzb`
-并装配 staging 工作区，再调用 build 仓的 `deploy/scripts/up.sh` 启动 postgres / redis /
+脚本复用同级 `../system` 与 `../build` 检出，必要时编译 `dzb`
+并装配 staging 工作区，再调用 build 仓的 `deploy/scripts/deploy.sh` 启动 postgres / redis /
 admin-api / jobs-runner / admin-web。更多参数见 [deploy/README.md](../deploy/README.md)。
 
 ## 4. 开发与 CI
@@ -49,7 +49,7 @@ admin-api / jobs-runner / admin-web。更多参数见 [deploy/README.md](../depl
 - CI（`.github/workflows/ci.yml`）：调用 `dragzer/build` 的
   `.github/workflows/plugin-ci.yml`（固定 tag），完成 `validate`、`sqlc generate` 零 diff、
   装配、`go build` / `go vet` / `go test -race`、导入边界检查、前端 typecheck 与插件测试、
-  `deploy/run.sh` 语法检查。
+  `build/deploy/dev-cli/plugin-run.sh` 语法检查。
 
 ## 5. 功能说明
 
