@@ -43,10 +43,10 @@ dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
 
 ## Standalone run
 
-`deploy/run.sh` fetches `dragzer/system` and `dragzer/build`, builds a staging workspace with `dzb assemble`, and starts the full local stack:
+`build/deploy/dev-cli/plugin-run.sh` reuses the sibling `dragzer/system` and `dragzer/build` checkouts, builds a staging workspace with `dzb assemble`, and starts the full local stack:
 
 ```bash
-bash deploy/run.sh
+bash ../build/deploy/dev-cli/plugin-run.sh notice
 ```
 
 See [docs/README.md](../zh/docs/README.md) and [deploy/README.md](../zh/deploy/README.md) (Chinese; English translations to follow).

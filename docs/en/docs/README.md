@@ -35,16 +35,16 @@ After rebuilding and restarting `admin-api` / `jobs-runner`, log in as the platf
 The plugin is compiled into the host binary, so "running the plugin alone" means the minimal stack of host + this plugin:
 
 ```bash
-bash deploy/run.sh
+bash ../build/deploy/dev-cli/plugin-run.sh notice
 ```
 
-The script clones (or reuses) `dragzer/system` and `dragzer/build` into `.dragz-work/`, builds `dzb`, assembles a staging workspace, and then calls `deploy/scripts/up.sh` in the build repo to start postgres / redis / admin-api / jobs-runner / admin-web. See [deploy/README.md](../../zh/deploy/README.md) for parameters (Chinese; English translation to follow).
+The script reuses the sibling `../system` and `../build` checkouts, builds `dzb` when needed, assembles a staging workspace, and then calls `deploy/scripts/deploy.sh` in the build repo to start postgres / redis / admin-api / jobs-runner / admin-web. See [deploy/README.md](../../zh/deploy/README.md) for parameters (Chinese; English translation to follow).
 
 ## 4. Development and CI
 
 - Backend tests: after assembling into staging, run `go test ./plugins/notice/...` in its `server/`;
 - Frontend tests: run `pnpm exec vitest run src/pages/system/notice` in staging's `admin/`;
-- CI (`.github/workflows/ci.yml`): calls `dragzer/build`'s `.github/workflows/plugin-ci.yml` (pinned tag) to run `validate`, zero-diff `sqlc generate`, assembly, `go build` / `go vet` / `go test -race`, import boundary checks, frontend typecheck and plugin tests, and `deploy/run.sh` syntax checks.
+- CI (`.github/workflows/ci.yml`): calls `dragzer/build`'s `.github/workflows/plugin-ci.yml` (pinned tag) to run `validate`, zero-diff `sqlc generate`, assembly, `go build` / `go vet` / `go test -race`, import boundary checks, frontend typecheck and plugin tests, and `build/deploy/dev-cli/*.sh` syntax checks.
 
 ## 5. Feature reference
 
