@@ -42,10 +42,10 @@ dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
 
 ## 独立运行
 
-`build/deploy/dev-cli/plugin-run.sh` 复用同级 `dragzer/system` 与 `dragzer/build` 检出、用 `dzb assemble` 生成 staging 工作区并启动完整本地栈：
+`deploy/run.sh` 会拉取 `dragzer/system` 与 `dragzer/build`、用 `dzb assemble` 生成 staging 工作区并启动完整本地栈：
 
 ```bash
-bash ../build/deploy/dev-cli/plugin-run.sh notice
+bash deploy/run.sh
 ```
 
 详见 [docs/README.md](docs/zh/docs/README.md) 与 [deploy/README.md](docs/zh/deploy/README.md)。
