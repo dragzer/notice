@@ -97,8 +97,10 @@ func (f *fakePluginRuntime) Builtin(string) bool { return false }
 func (f *fakePluginRuntime) List(context.Context) ([]pluginstate.Info, error) {
 	return nil, nil
 }
-func (f *fakePluginRuntime) Install(context.Context, string) error   { return nil }
-func (f *fakePluginRuntime) Enable(context.Context, string) error    { return nil }
+func (f *fakePluginRuntime) Install(context.Context, string) error { return nil }
+func (f *fakePluginRuntime) Enable(context.Context, string, ...pluginstate.EnableHook) error {
+	return nil
+}
 func (f *fakePluginRuntime) Disable(context.Context, string) error   { return nil }
 func (f *fakePluginRuntime) Uninstall(context.Context, string) error { return nil }
 
