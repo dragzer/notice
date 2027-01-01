@@ -26,7 +26,6 @@ admin/locales/           zh/en locale fragments
 admin/page-map.json      admin route mapping
 docs/                       bilingual docs under docs/zh/ and docs/en/
 images/en/ images/cn/       zh/en documentation screenshots (admin shots flat, same convention as system)
-deploy/                     standalone run/deploy scripts
 .github/workflows/ci.yml    plugin CI (calls dragzer/build's plugin-ci.yml)
 ```
 
@@ -41,15 +40,18 @@ dzb assemble -workspace /tmp/staging -system /path/to/system -dir . -force
 # "Platform Admin → Plugin Management → notice → Enable"
 ```
 
-## Standalone run
+## Standalone run and deployment
 
-`build/deploy/dev-cli/plugin-run.sh` reuses the sibling `dragzer/system` and `dragzer/build` checkouts, builds a staging workspace with `dzb assemble`, and starts the full local stack:
+The plugin is compiled into the host binary, so "running the plugin alone" means the minimal stack of host + this plugin. From the repository-family workspace (`system/`, `build/` and this plugin checkout side by side), start it through the `build` repository's `dev` CLI (zero-copy devgen, no prior `dzb assemble`):
 
 ```bash
-bash ../build/deploy/dev-cli/plugin-run.sh notice
+cd ../build
+go build -o bin/dev ./cmd/dev          # requires air on PATH: go install github.com/air-verse/air@v1.61.7
+./bin/dev up --plugin notice all        # first run: postgres/redis + migrations + rendered config + all services
+./bin/dev up --plugin notice            # daily: services only (air / Vite hot reload)
 ```
 
-See [docs/README.md](../zh/docs/README.md) and [deploy/README.md](../zh/deploy/README.md) (Chinese; English translations to follow).
+(On Windows the binary is `bin/dev.exe`.) Without `--plugin` every discovered plugin in the workspace is loaded (`system` is always included); `--plugin` only narrows this run and is not persisted. After startup, log in as the platform super admin and enable the plugin under Platform Admin → Plugin Management; logs live in `build/.dev/logs/` (`./bin/dev logs -f`, `./bin/dev status`). Production deployment: [deploy/README.md](deploy/README.md).
 
 ## License
 

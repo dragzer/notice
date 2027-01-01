@@ -1,6 +1,6 @@
 # 通知公告与消息
 
-> 本文摘自 `dragzer/system` 文档站的功能手册；文中以 `/` 开头的站内链接（如 `/plugin/communication`）对应宿主文档站 <https://github.com/dragzer/system/tree/main/docs/developer>。
+> 本文摘自 `dragzer/system` 文档站的功能手册；文中以 `/` 开头的站内链接（如 `/plugin/communication`）对应宿主文档站 <https://github.com/dragzer/system/tree/main/docs/zh/docs>。
 
 通知公告（`notice` 插件）与站内消息（共享核心 WebSocket Hub）为系统提供面向租户内部的通知能力。它包含两层概念：
 
@@ -12,14 +12,14 @@
 `notice` 是一个 `Order = 100`、`DependsOn = ["system"]` 的插件，**默认未启用**（出厂即暗）。
 
 1. 用平台超管登录，进入「平台管理 → 插件管理」（`/platform/plugins`）。
-2. 找到 `notice`，点击「安装 / 启用」。启用过程会执行插件唯一的迁移 `plugins/notice/migrations/001_init.sql`，创建三张公告/消息表并写入菜单、定时任务与配置种子，认领遗留菜单 `system_notice` 与定时任务 `notice.publish_due` 的 `plugin_id`，并同步菜单与按钮权限。
+2. 找到 `notice`，点击「安装 / 启用」。启用过程会执行插件唯一迁移（`dragzer/notice` 仓库的 `server/migrations/001_init.sql`），创建三张公告/消息表并写入菜单、定时任务与配置种子，认领遗留菜单 `system_notice` 与定时任务 `notice.publish_due` 的 `plugin_id`，并同步菜单与按钮权限。
 3. 启用后，侧边栏「租户中心」下出现「通知公告」（`/settings/notices`，组件 `/system/notice/index`）。
 4. **停用插件的效果**：所有 `/api/system/notices`、`/api/system/my-notifications` 等 `notice` 插件路由返回 **404**（与路由不存在字节级一致），菜单从侧边栏移除；后台到期公告推送循环停止投递（循环每 30 秒 tick 一次并检查插件启用快照），但**已发布的表数据全部保留**。
 
 :::note notice 的三张表为什么不在卸载时 DROP？
-`sys_notice`、`sys_notice_read`、`sys_notification` 现在由 `plugins/notice/migrations/001_init.sql` 创建并归 `notice` 插件所有，核心基线 `001_init.sql` 只保留 `dragz_*` 守卫函数，让未安装插件的核心路径安全降级为空操作；WebSocket 等核心基础设施也仅通过这些守卫访问它们。因此：
-- `plugins/notice/migrations/001_init.sql` 幂等创建三张表及其索引、约束、RLS 策略与触发器，写入 `notice.revokeWindowMinutes` 配置、`system_notice` 菜单与角色授权、`notice.publish_due` 定时任务，并确保 `sys_scheduled_job.plugin_id` 列与索引存在；对老库中 `plugin_id = ''` 的遗留行做认领 `UPDATE`。
-- `notice` 的 `Meta.DropTables` **故意为空**，卸载插件绝不会 DROP 这三张表或销毁已发布公告与站内消息历史（这与历史旧 README 的描述不同，以源码为准）。
+`sys_notice`、`sys_notice_read`、`sys_notification` 由 `dragzer/notice` 仓库的 `server/migrations/001_init.sql` 创建并归插件所有；核心基线 `001_init.sql` 仅保留 `dragz_*` 守卫函数，WebSocket 等核心基础设施通过它们安全降级为空操作。因此：
+- `server/migrations/001_init.sql` 幂等创建三张表及其索引、约束、RLS 策略与触发器，写入 `notice.revokeWindowMinutes` 配置、`system_notice` 菜单与角色授权、`notice.publish_due` 定时任务，并确保 `sys_scheduled_job.plugin_id` 列与索引存在；老库中 `plugin_id = ''` 的遗留行会被认领 `UPDATE`。
+- `notice` 的 `Meta.DropTables` **故意为空**，卸载插件绝不会 DROP 这三张表或销毁历史数据（这与历史旧 README 的描述不同，以源码为准）。
 :::
 
 ## 2. 公告类型、受众与字段规则
@@ -39,7 +39,7 @@
 
 - 合法值：`"user"`（按用户 ID）、`"department"`（按部门 ID）、`"role"`（按角色 ID）。
 - `targetIDs` 必须是合法 JSON 非空数组，如 `[1,2,3]`，元素为大于 0 的整数；空数组、`null`、非法 JSON 返回 `400 / 40001`（`errors.notice_targets_required`）。
-- 后端调用 `ValidateNoticeTargets` 校验每个目标在当前租户真实存在且有效——防止绕过前端选择器直接调 API 保存失效受众（失败返回 `errors.notice_targets_invalid`）。
+- 后端由 `notice` 插件自带的 Repository 校验每个目标在当前租户真实存在且有效——防止绕过前端选择器直接调 API 保存失效受众（失败返回 `errors.notice_targets_invalid`）。
 - 非法 `targetType` 返回 `errors.notice_scope_invalid`；非法 `noticeType` 返回字段校验失败。
 
 ### 2.3 正文与长度限制
@@ -61,7 +61,7 @@
 - 公告可保存草稿并设置发布时间，或直接发布。
 - 到期自动发布有两条执行路径：
   1. **插件内 Dispatcher**：`notice` 插件 `Start` 在 `ctx.WS != nil` 时启动 30 秒周期循环，按启用状态投递。
-  2. **定时任务处理器**：`jobs-runner` 内置任务处理器 `notice.publish_due`（种子任务「自动发布到期公告」，ID 为 `7`，Cron 为 `* * * * *` 每分钟执行）——执行前同样会检查 `sys_plugin` 中 `notice` 是否处于启用状态，未启用则跳过。
+  2. **插件声明的定时任务**：`notice` 插件实现 `Jobber` 声明处理器 `notice.publish_due`（名称「自动发布到期公告」，Cron `* * * * *`）；启用插件时该任务种子写入 `sys_scheduled_job`（`plugin_id = 'notice'`），由 `jobs-runner` 按 `plugin_id` 与已编译处理器过滤后执行——执行前还会检查 `sys_plugin` 中 `notice` 是否处于启用状态与 `sys_notice` 表是否存在，未启用则跳过。
 
 这保证了即使不开启 WebSocket 或经过重启，到期公告也能通过分钟级调度器稳定发布。
 
@@ -104,6 +104,6 @@
 
 | 表 | 归属 | 说明 |
 | --- | --- | --- |
-| `sys_notice` | 核心基线 | 公告主表（标题、类型、正文、受众 JSON、优先级、发布/撤回状态与时间） |
-| `sys_notice_read` | 核心基线 | 用户阅读回执 |
-| `sys_notification` | 核心基线 | 用户站内消息收件箱记录（已读标记等） |
+| `sys_notice` | `notice` 插件（`server/migrations/001_init.sql`） | 公告主表（标题、类型、正文、受众 JSON、优先级、发布/撤回状态与时间） |
+| `sys_notice_read` | `notice` 插件（`server/migrations/001_init.sql`） | 用户阅读回执 |
+| `sys_notification` | `notice` 插件（`server/migrations/001_init.sql`） | 用户站内消息收件箱记录（已读标记等） |

@@ -32,15 +32,17 @@ cd /tmp/staging/server && go build ./...
 
 ## 3. 独立运行与部署
 
-插件编译进宿主二进制，因此「单独运行插件」= 宿主 + 本插件的最小栈：
+插件编译进宿主二进制，因此「单独运行插件」= 宿主 + 本插件的最小栈。在仓库家族工作区（`system/`、`build/` 与本插件仓库同级检出）里用 `build` 仓的 `dev` CLI 启动（zero-copy devgen，无需先 `dzb assemble`）：
 
 ```bash
-bash ../build/deploy/dev-cli/plugin-run.sh notice
+cd ../build
+go build -o bin/dev ./cmd/dev          # 需要 PATH 中有 air：go install github.com/air-verse/air@v1.61.7
+./bin/dev up --plugin notice all        # 首次：起 postgres/redis + 迁移 + 渲染配置 + 全部服务
+./bin/dev up --plugin notice            # 日常：只起服务（Go 由 air、前端由 Vite 热重载）
 ```
 
-脚本复用同级 `../system` 与 `../build` 检出，必要时编译 `dzb`
-并装配 staging 工作区，再调用 build 仓的 `deploy/scripts/deploy.sh` 启动 postgres / redis /
-admin-api / jobs-runner / admin-web。更多参数见 [deploy/README.md](../deploy/README.md)。
+（Windows 下可执行文件为 `bin/dev.exe`。）不带 `--plugin` 时默认装载工作区下全部已发现插件（`system` 始终包含）；`--plugin` 只缩小本次运行范围，不会写入配置。启动后用平台超管登录「平台管理 → 插件管理」启用插件；日志在 `build/.dev/logs/`（`./bin/dev logs -f` 跟踪，`./bin/dev status` 查看状态）。生产部署见 [deploy/README.md](../deploy/README.md)。
+
 
 ## 4. 开发与 CI
 
@@ -48,8 +50,8 @@ admin-api / jobs-runner / admin-web。更多参数见 [deploy/README.md](../depl
 - 前端测试：在 staging 的 `admin/` 执行 `pnpm exec vitest run src/pages/system/notice`
 - CI（`.github/workflows/ci.yml`）：调用 `dragzer/build` 的
   `.github/workflows/plugin-ci.yml`（固定 tag），完成 `validate`、`sqlc generate` 零 diff、
-  装配、`go build` / `go vet` / `go test -race`、导入边界检查、前端 typecheck 与插件测试、
-  `build/deploy/dev-cli/plugin-run.sh` 语法检查。
+  装配（含插件测试）、导入边界检查、`go build` / `go vet` / `go test -race`（插件包与菜单权限文案覆盖）、
+  前端 typecheck / i18n key 检查 / Vitest 插件测试。
 
 ## 5. 功能说明
 
